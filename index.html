@@ -1,0 +1,2827 @@
+﻿<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <title>Local Storage Assistant</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('lsa-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --chip-idle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --subtle: #64748b;
+      --code-bg: #f1f5f9;
+      --code-text: #475569;
+      --track-bg: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --l1: #059669;
+      --l1-hover: #047857;
+      --l1-bg: #ecfdf5;
+      --l2: #2563eb;
+      --l2-hover: #1d4ed8;
+      --l2-bg: #eff6ff;
+      --l3: #92400e;
+      --l3-hover: #78350f;
+      --l3-bg: #fef3c7;
+      --l4: #dc2626;
+      --l4-hover: #b91c1c;
+      --l4-bg: #fef2f2;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --safe-pill-bg: #dcfce7;
+      --safe-pill-tx: #166534;
+      --rev-pill-bg: #fef3c7;
+      --rev-pill-tx: #92400e;
+      --risk-pill-bg: #fee2e2;
+      --risk-pill-tx: #991b1b;
+      --muted-pill-bg: #f1f5f9;
+      --muted-pill-tx: #64748b;
+      --prog-bg: #ffffff;
+      --prog-bd: #bfdbfe;
+      --prog-track: #dbeafe;
+      --prog-done-bg: #f0fdf4;
+      --prog-done-bd: #bbf7d0;
+      --prog-done-track: #dcfce7;
+      --prog-err-bg: #fef2f2;
+      --prog-err-bd: #fecaca;
+      --wait-bg: #eff6ff;
+      --wait-bd: #bfdbfe;
+      --wait-tx: #1e40af;
+      --freed-bg: #d1fae5;
+      --freed-tx: #047857;
+      --dev-bg: #f1f5f9;
+      --dev-tx: #475569;
+      --ver-bg: #dbeafe;
+      --ver-tx: #1d4ed8;
+      --row-line: #eef2f6;
+      --hover-ghost: #eef2f7;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c2e;
+      --surface-alt: #0f172a;
+      --chip-idle: #111827;
+      --border: #243248;
+      --border-strong: #334561;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --subtle: #94a3b8;
+      --code-bg: #1e293b;
+      --code-text: #cbd5e1;
+      --track-bg: #263449;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --l1: #10b981;
+      --l1-hover: #059669;
+      --l1-bg: rgba(16, 185, 129, 0.14);
+      --l2: #3b82f6;
+      --l2-hover: #2563eb;
+      --l2-bg: rgba(59, 130, 246, 0.15);
+      --l3: #c2783a;
+      --l3-hover: #a56129;
+      --l3-bg: rgba(194, 120, 58, 0.16);
+      --l4: #ef4444;
+      --l4-hover: #dc2626;
+      --l4-bg: rgba(239, 68, 68, 0.15);
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --safe-pill-bg: rgba(16, 185, 129, 0.18);
+      --safe-pill-tx: #6ee7b7;
+      --rev-pill-bg: rgba(245, 158, 11, 0.18);
+      --rev-pill-tx: #fcd34d;
+      --risk-pill-bg: rgba(239, 68, 68, 0.2);
+      --risk-pill-tx: #fca5a5;
+      --muted-pill-bg: #1e293b;
+      --muted-pill-tx: #94a3b8;
+      --prog-bg: #111d33;
+      --prog-bd: #1d4ed8;
+      --prog-track: #1e3a5f;
+      --prog-done-bg: rgba(16, 185, 129, 0.1);
+      --prog-done-bd: rgba(16, 185, 129, 0.4);
+      --prog-done-track: rgba(16, 185, 129, 0.22);
+      --prog-err-bg: rgba(239, 68, 68, 0.12);
+      --prog-err-bd: rgba(239, 68, 68, 0.4);
+      --wait-bg: rgba(59, 130, 246, 0.14);
+      --wait-bd: rgba(96, 165, 250, 0.45);
+      --wait-tx: #bfdbfe;
+      --freed-bg: rgba(16, 185, 129, 0.2);
+      --freed-tx: #6ee7b7;
+      --dev-bg: #1e293b;
+      --dev-tx: #94a3b8;
+      --ver-bg: rgba(59, 130, 246, 0.2);
+      --ver-tx: #93c5fd;
+      --row-line: #1f2d42;
+      --hover-ghost: #1e293b;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px 28px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .subbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .subbar p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .theme-toggle:hover {
+      background: var(--hover-ghost);
+      color: var(--text);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+    .brand h1 {
+      font-size: 17px;
+      margin: 0;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .ver, .dev-badge, .beta-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+    .ver {
+      color: var(--ver-tx);
+      background: var(--ver-bg);
+    }
+    .beta-badge {
+      color: #ffffff;
+      background: #d97706;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .dev-badge {
+      color: var(--dev-tx);
+      background: var(--dev-bg);
+      border: 1px solid var(--border);
+    }
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--subtle);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d97706;
+    }
+    .dot.ok { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); }
+    .dot.err { background: #ef4444; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover:not(:disabled) { background: var(--hover-ghost); border-color: var(--subtle); }
+    .btn-admin {
+      background: #d97706;
+      color: #fff;
+    }
+    .btn-admin:hover:not(:disabled) { background: #b45309; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: var(--danger-hover); }
+    .btn-ghost { background: transparent; color: var(--subtle); padding: 4px 8px; font-size: 11.5px; border-color: transparent; }
+    .btn-ghost:hover:not(:disabled) { background: var(--hover-ghost); color: var(--text); }
+    .btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
+
+    /* Color-coded Scan Level buttons */
+    .btn-scan-1 { background: #059669; color: #fff; }
+    .btn-scan-1:hover:not(:disabled) { background: #047857; }
+    .btn-scan-2 { background: #2563eb; color: #fff; }
+    .btn-scan-2:hover:not(:disabled) { background: #1d4ed8; }
+    .btn-scan-3 { background: #92400e; color: #fff; }
+    .btn-scan-3:hover:not(:disabled) { background: #78350f; }
+    .btn-scan-4 { background: #dc2626; color: #fff; }
+    .btn-scan-4:hover:not(:disabled) { background: #b91c1c; }
+
+    /* Hero Drive Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .drive-top {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+    .drive-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--subtle);
+    }
+    .drive-free {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+    }
+    .drive-free span {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--subtle);
+      margin-left: 4px;
+    }
+    .freed-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--freed-tx);
+      background: var(--freed-bg);
+      padding: 2.5px 9px;
+      border-radius: 999px;
+    }
+    .freed-badge.hidden { display: none; }
+    .drive-track {
+      height: 10px;
+      background: var(--track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+    .drive-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #3b82f6);
+      transition: width 0.5s ease;
+    }
+    .drive-fill.warn { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .drive-fill.crit { background: linear-gradient(90deg, #dc2626, #ef4444); }
+    .drive-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--subtle);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+    }
+
+    /* Progress banner */
+    .progress-bar {
+      background: var(--prog-bg);
+      border: 1px solid var(--prog-bd);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .progress-bar.visible { display: block; }
+    .progress-bar.done { border-color: var(--prog-done-bd); background: var(--prog-done-bg); }
+    .progress-bar.cleaning { border-color: #fcd34d; background: var(--rev-pill-bg); }
+    .progress-bar.err { border-color: var(--prog-err-bd); background: var(--prog-err-bg); }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--prog-track);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .progress-bar.done .progress-track { background: var(--prog-done-track); }
+    .progress-bar.cleaning .progress-track { background: rgba(217, 119, 6, 0.22); }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .progress-bar.done .progress-fill { background: #10b981; }
+    .progress-bar.cleaning .progress-fill { background: #d97706; }
+    .progress-bar.err .progress-fill { background: #ef4444; }
+    .progress-details {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 11.5px;
+      color: var(--safe-pill-tx);
+    }
+    .progress-bar.cleaning .progress-details, .progress-bar.err .progress-details { color: inherit; }
+    .progress-bar.warn { border-color: #fcd34d; background: var(--rev-pill-bg); }
+    .progress-bar.warn .progress-fill { background: #d97706; }
+    .progress-bar.warn .progress-details { color: var(--rev-pill-tx); }
+    .progress-bar.cleaning .wait-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid rgba(217, 119, 6, 0.35);
+      border-top-color: #d97706;
+      animation: spin 0.7s linear infinite;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+    .wait-banner.deleting {
+      background: var(--rev-pill-bg);
+      border-color: rgba(217, 119, 6, 0.45);
+      color: var(--rev-pill-tx);
+    }
+    .wait-banner.deleting .spinner {
+      border-color: rgba(217, 119, 6, 0.3);
+      border-top-color: #d97706;
+    }
+    .deleting-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: var(--rev-pill-bg);
+      color: var(--rev-pill-tx);
+      animation: pulseOp 1.1s ease-in-out infinite;
+    }
+    @keyframes pulseOp { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+    .progress-path {
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* Unified Level Selector Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .summary-chip {
+      appearance: none;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      background: var(--chip-idle);
+      border: 1.5px solid var(--border);
+      border-top: 3.5px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 9px 12px;
+      color: inherit;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .summary-chip:hover {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+    .summary-chip.c1 { border-top-color: var(--l1); }
+    .summary-chip.c2 { border-top-color: var(--l2); }
+    .summary-chip.c3 { border-top-color: var(--l3); }
+    .summary-chip.c4 { border-top-color: var(--l4); }
+    .summary-chip.active {
+      background: var(--surface);
+      transform: translateY(-1px);
+    }
+    .summary-chip.c1.active { border-color: var(--l1); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.22); }
+    .summary-chip.c2.active { border-color: var(--l2); box-shadow: 0 4px 14px rgba(59, 130, 246, 0.22); }
+    .summary-chip.c3.active { border-color: var(--l3); box-shadow: 0 4px 14px rgba(194, 120, 58, 0.25); }
+    .summary-chip.c4.active { border-color: var(--l4); box-shadow: 0 4px 14px rgba(239, 68, 68, 0.22); }
+    .summary-chip:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .chip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--subtle);
+    }
+    .summary-chip.c1 .chip-top span:first-child { color: var(--l1); }
+    .summary-chip.c2 .chip-top span:first-child { color: var(--l2); }
+    .summary-chip.c3 .chip-top span:first-child { color: var(--l3); }
+    .summary-chip.c4 .chip-top span:first-child { color: var(--l4); }
+    .chip-title { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .chip-size { font-size: 16px; font-weight: 800; color: var(--text); letter-spacing: -0.3px; }
+    .chip-sub { font-size: 11px; color: var(--subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chip-sel {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--primary);
+      min-height: 13px;
+    }
+
+    /* Active Level Detail Panel */
+    .levels-stack { display: block; }
+    .card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card.active {
+      display: block;
+      animation: cardFadeIn 0.16s ease;
+    }
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card.c1 { border-top: 3.5px solid var(--l1); }
+    .card.c2 { border-top: 3.5px solid var(--l2); }
+    .card.c3 { border-top: 3.5px solid var(--l3); }
+    .card.c4 { border-top: 3.5px solid var(--l4); }
+
+    .card-head {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .card-title-wrap { min-width: 240px; flex: 1; }
+    .card-tags {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+    .risk-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--muted-pill-bg);
+      color: var(--muted-pill-tx);
+    }
+    .risk-pill.safe { background: var(--safe-pill-bg); color: var(--safe-pill-tx); }
+    .risk-pill.review { background: var(--rev-pill-bg); color: var(--rev-pill-tx); }
+    .risk-pill.risk { background: var(--risk-pill-bg); color: var(--risk-pill-tx); }
+
+    .card-head p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .card-head code, .safety-card code {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 11.5px;
+    }
+    .card-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-total {
+      font-size: 11.5px;
+      color: var(--subtle);
+      white-space: nowrap;
+    }
+    .card-total strong {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-left: 3px;
+    }
+    .card-btns {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    /* Card Toolbar */
+    .card-toolbar {
+      padding: 7px 18px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--track-bg);
+      border-radius: 7px;
+      padding: 2px;
+    }
+    .segmented button {
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 3.5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .segmented button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Scanning wait notice inside expanded card */
+    .wait-banner {
+      margin: 10px 18px 0;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: var(--wait-bg);
+      border: 1px solid var(--wait-bd);
+      color: var(--wait-tx);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2.5px solid var(--wait-bd);
+      border-top-color: var(--primary);
+      animation: spin 0.75s linear infinite;
+      flex: 0 0 15px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Inline result banner inside card */
+    .result-banner {
+      margin: 10px 18px 0;
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--safe-pill-bg);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--safe-pill-tx);
+    }
+    .result-banner.warn {
+      background: var(--rev-pill-bg);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--rev-pill-tx);
+    }
+    .result-banner.err {
+      background: var(--risk-pill-bg);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: var(--risk-pill-tx);
+    }
+    .result-banner ul { margin: 4px 0 0; padding-left: 16px; font-size: 11.5px; }
+
+    /* Card items list */
+    .card-body { padding: 4px 18px 10px; }
+    .empty-state {
+      padding: 18px 8px;
+      text-align: center;
+      color: var(--subtle);
+      font-size: 12.5px;
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr) 120px;
+      gap: 10px;
+      padding: 9px 2px;
+      border-bottom: 1px solid var(--row-line);
+      align-items: start;
+    }
+    .item-row:last-child { border-bottom: 0; }
+    .item-row.missing { opacity: 0.65; }
+    .item-check {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .item-check:disabled { cursor: not-allowed; opacity: 0.4; }
+    .item-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .item-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: var(--muted-pill-bg);
+      color: var(--muted-pill-tx);
+    }
+    .badge.safe { background: var(--safe-pill-bg); color: var(--safe-pill-tx); }
+    .badge.review { background: var(--rev-pill-bg); color: var(--rev-pill-tx); }
+    .badge.risk { background: var(--risk-pill-bg); color: var(--risk-pill-tx); }
+    .badge.muted { background: var(--muted-pill-bg); color: var(--muted-pill-tx); }
+
+    .rec-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1.5px 7px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .rec-tag.good {
+      background: var(--safe-pill-bg);
+      color: var(--safe-pill-tx);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .rec-tag.opt {
+      background: var(--rev-pill-bg);
+      color: var(--rev-pill-tx);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+    .rec-tag.no {
+      background: var(--muted-pill-bg);
+      color: var(--muted-pill-tx);
+      border-color: var(--border-strong);
+    }
+
+    .item-path-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+    .item-path {
+      font-family: Consolas, "Cascadia Mono", monospace;
+      font-size: 11px;
+      color: var(--code-text);
+      background: var(--code-bg);
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+    .item-desc {
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--subtle);
+      line-height: 1.38;
+    }
+    .item-size-col { text-align: right; }
+    .item-size {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .item-files { font-size: 10.5px; color: var(--subtle); margin-top: 1px; }
+    .size-bar {
+      height: 4px;
+      background: var(--track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+      margin-left: auto;
+      max-width: 100px;
+    }
+    .size-bar-fill { height: 100%; border-radius: 999px; }
+    .c1 .size-bar-fill { background: var(--l1); }
+    .c2 .size-bar-fill { background: var(--l2); }
+    .c3 .size-bar-fill { background: var(--l3); }
+    .c4 .size-bar-fill { background: var(--l4); }
+
+    .missing-toggle {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .collapse-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .collapse-btn:hover {
+      background: var(--hover-ghost);
+      border-color: var(--subtle);
+    }
+    .collapse-btn.protected {
+      border-color: rgba(59, 130, 246, 0.35);
+      background: var(--wait-bg);
+      color: var(--wait-tx);
+    }
+    .collapse-btn.protected:hover {
+      border-color: var(--primary);
+    }
+    .collapse-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .missing-list { margin-top: 6px; padding: 0 4px; }
+    .missing-list.hidden { display: none; }
+
+    /* Level 4 Audit Tabs */
+    .audit-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 6px 18px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .audit-tab {
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle);
+      padding: 7px 12px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .audit-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .audit-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 100px auto;
+      gap: 10px;
+      padding: 8px 2px;
+      border-bottom: 1px solid var(--row-line);
+      align-items: center;
+    }
+    .audit-row:last-child { border-bottom: 0; }
+    .audit-bar-wrap {
+      height: 5px;
+      background: var(--track-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+      max-width: 400px;
+    }
+    .audit-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #60a5fa);
+      border-radius: 999px;
+    }
+
+    /* Safety Card */
+    .safety-card {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .safety-card h3 { margin: 0 0 4px; font-size: 12.5px; color: var(--text); }
+    .safety-card ul { margin: 0; padding-left: 16px; }
+    .safety-card li { margin-bottom: 2px; }
+
+    .footer {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--subtle);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+    .modal-head { padding: 14px 18px 11px; border-bottom: 1px solid var(--border); }
+    .modal-head h3 { margin: 0; font-size: 16px; }
+    .modal-head p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+    .modal-body {
+      padding: 12px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .modal-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .modal-item-name { font-size: 12.5px; font-weight: 700; }
+    .modal-item-path {
+      font-family: Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--subtle);
+      overflow-wrap: anywhere;
+      margin-top: 2px;
+    }
+    .modal-item-size { font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+    .modal-warn {
+      background: var(--rev-pill-bg);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--rev-pill-tx);
+      font-size: 11.5px;
+      padding: 8px 11px;
+      border-radius: 8px;
+    }
+    .modal-foot {
+      padding: 11px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 9px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 1100;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* History & Savings View */
+    .view-hidden { display: none !important; }
+    .history-btn-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--freed-bg);
+      color: var(--freed-tx);
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 2px;
+    }
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .history-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .hstat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow);
+    }
+    .hstat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--subtle);
+    }
+    .hstat-val {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-top: 3px;
+      color: var(--text);
+    }
+    .hstat-val.green { color: var(--l1); }
+    .hstat-val.blue { color: var(--l2); }
+    .hstat-val.brown { color: var(--l3); }
+    .hstat-sub {
+      font-size: 11px;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+    .ssd-footnote {
+      font-size: 11px;
+      color: var(--subtle);
+      margin: -4px 2px 12px;
+      line-height: 1.4;
+    }
+    .ssd-footnote a { color: var(--primary); text-decoration: none; }
+    .ssd-footnote a:hover { text-decoration: underline; }
+    .manual-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      display: none;
+      gap: 10px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+    .manual-form.open { display: flex; }
+    .price-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 140px;
+    }
+    .price-field label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .manual-form input, .manual-form select {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 6px 9px;
+    }
+    .history-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    table.htable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    table.htable th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--subtle);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.htable td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--row-line);
+      vertical-align: top;
+    }
+    table.htable tr:last-child td { border-bottom: 0; }
+    table.htable .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .lv-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .lv-tag.t1 { background: var(--l1-bg); color: var(--l1); }
+    .lv-tag.t2 { background: var(--l2-bg); color: var(--l2); }
+    .lv-tag.t3 { background: var(--l3-bg); color: var(--l3); }
+    .lv-tag.t4 { background: var(--l4-bg); color: var(--l4); }
+    .lv-tag.t0 { background: var(--muted-pill-bg); color: var(--muted-pill-tx); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .summary-grid, .history-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .safety-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .summary-grid { grid-template-columns: 1fr; }
+      .item-row { grid-template-columns: 20px minmax(0, 1fr); }
+      .item-size-col { grid-column: 2; text-align: left; }
+      .size-bar { margin-left: 0; }
+      .audit-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <button type="button" class="theme-toggle" id="themeToggle" title="Switch light / dark theme" aria-label="Toggle dark mode">
+          <span id="themeIcon">☾</span><span id="themeLabel">Dark</span>
+        </button>
+        <div class="brand">
+          <div class="logo">LS</div>
+          <div>
+            <h1>
+              Local Storage Assistant
+              <span class="ver" id="appVer">v1.0.0</span>
+              <span class="beta-badge">BETA</span>
+              <span class="dev-badge">TechDevoteeIndia</span>
+            </h1>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="historyNavBtn" title="View cleanup history and SSD cost savings in USD & INR">
+          History & Savings <span class="history-btn-badge" id="historyBadge" style="display:none">0 GB</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sub-bar: subtitle + helper controls -->
+    <div class="subbar">
+      <p id="brandSubtitle">Scan and clean your Windows OS drive safely from one dashboard</p>
+      <div class="top-actions">
+        <div class="status-pill"><span class="dot" id="connDot"></span><span id="connText">Connecting…</span></div>
+        <button type="button" class="btn btn-admin btn-sm" id="restartAdminBtn" style="display:none" title="Relaunch elevated to clean system caches like Windows Update Download Cache">Restart as Admin</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="restartStandardBtn" style="display:none" title="Drop back to Standard (non-admin) mode and reload this page">Restart as Standard</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="restartHelperBtn" disabled title="Restart the local PowerShell helper and reload this page (keeps current Standard/Admin mode)">Restart helper</button>
+        <button type="button" class="btn btn-ghost" id="shutdownBtn" title="Stop the local PowerShell helper">Stop helper</button>
+      </div>
+    </div>
+
+    <div id="dashboardView">
+
+    <!-- Hero Drive Overview -->
+    <section class="hero">
+      <div>
+        <div class="drive-top">
+          <span class="drive-label" id="driveLabel">OS Drive Free Space</span>
+          <div class="drive-free" id="driveFree">—<span>GB</span></div>
+          <span class="freed-badge hidden" id="sessionFreedBadge"></span>
+        </div>
+        <div class="drive-track"><div class="drive-fill" id="driveFill"></div></div>
+        <div class="drive-meta">
+          <span id="driveUsedText">Waiting for local helper…</span>
+          <span id="reclaimTotalText">Scan to discover reclaimable space</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="scanAllBtn" disabled>Scan All Levels</button>
+        <button type="button" class="btn btn-secondary" id="stopScanBtn" disabled>Stop Scan</button>
+      </div>
+    </section>
+
+    <!-- Live Scan / Cleanup Status Bar -->
+    <section class="progress-bar" id="progressBar">
+      <div class="progress-top">
+        <span id="progressTitle">Scanning…</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span id="progressMeta" style="font-size:11.5px;color:var(--subtle);font-weight:600">0 / 0</span>
+          <button type="button" class="btn btn-secondary btn-xs" id="progressDismiss" style="display:none">Dismiss</button>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-path" id="progressPath"></div>
+      <ul class="progress-details" id="progressDetails" style="display:none"></ul>
+    </section>
+
+    <!-- Unified Level Selector Cards -->
+    <div class="summary-grid" role="tablist" aria-label="Cleanup levels">
+      <button type="button" class="summary-chip c1 active" data-level-tab="1" role="tab" aria-selected="true" aria-controls="card-l1">
+        <div class="chip-top"><span>Level 1</span><span id="sum-state-1">Idle</span></div>
+        <div class="chip-title">Quick & Safe Caches</div>
+        <div class="chip-size" id="sum-size-1">—</div>
+        <div class="chip-sub" id="sum-sub-1">Temp, Recycle Bin, npm, pip</div>
+        <div class="chip-sel" id="sum-sel-1"></div>
+      </button>
+      <button type="button" class="summary-chip c2" data-level-tab="2" role="tab" aria-selected="false" aria-controls="card-l2">
+        <div class="chip-top"><span>Level 2</span><span id="sum-state-2">Idle</span></div>
+        <div class="chip-title">App Leftovers & Browsers</div>
+        <div class="chip-size" id="sum-size-2">—</div>
+        <div class="chip-sub" id="sum-sub-2">Adobe, updaters, browser cache</div>
+        <div class="chip-sel" id="sum-sel-2"></div>
+      </button>
+      <button type="button" class="summary-chip c3" data-level-tab="3" role="tab" aria-selected="false" aria-controls="card-l3">
+        <div class="chip-top"><span>Level 3</span><span id="sum-state-3">Idle</span></div>
+        <div class="chip-title">Developer Tools</div>
+        <div class="chip-size" id="sum-size-3">—</div>
+        <div class="chip-sub" id="sum-sub-3">Android SDK, Python, .cache</div>
+        <div class="chip-sel" id="sum-sel-3"></div>
+      </button>
+      <button type="button" class="summary-chip c4" data-level-tab="4" role="tab" aria-selected="false" aria-controls="card-l4">
+        <div class="chip-top"><span>Level 4</span><span id="sum-state-4">Idle</span></div>
+        <div class="chip-title">Storage & App Audit</div>
+        <div class="chip-size" id="sum-size-4">—</div>
+        <div class="chip-sub" id="sum-sub-4">Big folders, files, Store apps</div>
+        <div class="chip-sel" id="sum-sel-4"></div>
+      </button>
+    </div>
+
+    <!-- Active Level Detail Panel -->
+    <main class="levels-stack">
+      <!-- LEVEL 1 -->
+      <article class="card c1 active" id="card-l1" role="tabpanel">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="card-tags">
+              <span class="risk-pill safe">Lowest risk · Safe caches</span>
+            </div>
+            <p>Disposable temporary files and package caches that Windows and developer tools recreate automatically.</p>
+          </div>
+          <div class="card-controls">
+            <div class="card-total">Reclaimable <strong id="lvl-total-1">—</strong></div>
+            <div class="card-btns">
+              <button type="button" class="btn btn-scan-1 btn-sm" id="scan-btn-1" disabled>Scan Level 1</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clear-btn-1" disabled>Clear Selected</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-toolbar">
+          <div class="toolbar-group">
+            <span>Windows Temp filter:</span>
+            <div class="segmented" role="group" aria-label="Temp file age filter">
+              <button type="button" data-tempmode="older24h" class="active">Older than 24h</button>
+              <button type="button" data-tempmode="all">All unlocked files</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-ghost btn-xs" data-selectall="1">Select all</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-selectnone="1">Select none</button>
+            <span id="sel-summary-1">0 selected</span>
+          </div>
+        </div>
+        <div id="wait-1"></div>
+        <div id="result-1"></div>
+        <div class="card-body" id="body-1">
+          <div class="empty-state">Click <b>Scan All Levels</b> or <b>Scan Level 1</b> to measure disposable caches.</div>
+        </div>
+      </article>
+
+      <!-- LEVEL 2 -->
+      <article class="card c2" id="card-l2" role="tabpanel">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="card-tags">
+              <span class="risk-pill review">Review first · Close apps before clearing</span>
+            </div>
+            <p>Adobe Self Extractor payloads, WebView2 cache, <code>*-updater</code> downloads, and browser HTTP caches (never history or passwords).</p>
+          </div>
+          <div class="card-controls">
+            <div class="card-total">Reclaimable <strong id="lvl-total-2">—</strong></div>
+            <div class="card-btns">
+              <button type="button" class="btn btn-scan-2 btn-sm" id="scan-btn-2" disabled>Scan Level 2</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clear-btn-2" disabled>Clear Selected</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-toolbar">
+          <span>Items in Level 2 are unchecked by default so you choose what to clear.</span>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-ghost btn-xs" data-selectall="2">Select all</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-selectnone="2">Select none</button>
+            <span id="sel-summary-2">0 selected</span>
+          </div>
+        </div>
+        <div id="wait-2"></div>
+        <div id="result-2"></div>
+        <div class="card-body" id="body-2">
+          <div class="empty-state">Click <b>Scan Level 2</b> to inspect Adobe leftovers, updater downloads, and browser caches.</div>
+        </div>
+      </article>
+
+      <!-- LEVEL 3 -->
+      <article class="card c3" id="card-l3" role="tabpanel">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="card-tags">
+              <span class="risk-pill risk">Advanced · Explicit review</span>
+            </div>
+            <p>Android SDK system images (auto-checks which ones your AVDs actively use), orphaned Python leftovers after uninstall, and user <code>.cache</code>.</p>
+          </div>
+          <div class="card-controls">
+            <div class="card-total">Reclaimable <strong id="lvl-total-3">—</strong></div>
+            <div class="card-btns">
+              <button type="button" class="btn btn-scan-3 btn-sm" id="scan-btn-3" disabled>Scan Level 3</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clear-btn-3" disabled>Clear Selected</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-toolbar">
+          <span>Active Android AVD images & active Python installs are protected from accidental deletion.</span>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-ghost btn-xs" data-selectall="3">Select all cleanable</button>
+            <button type="button" class="btn btn-ghost btn-xs" data-selectnone="3">Select none</button>
+            <span id="sel-summary-3">0 selected</span>
+          </div>
+        </div>
+        <div id="wait-3"></div>
+        <div id="result-3"></div>
+        <div class="card-body" id="body-3">
+          <div class="empty-state">Click <b>Scan Level 3</b> to audit Android SDK images, Python versions, and dev caches.</div>
+        </div>
+      </article>
+
+      <!-- LEVEL 4 -->
+      <article class="card c4" id="card-l4" role="tabpanel">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <div class="card-tags">
+              <span class="risk-pill">Audit & Manual Cleanup</span>
+            </div>
+            <p>See what is really using space in <code>AppData\Local</code>, your user folders, and Microsoft Store / Appx packages.</p>
+          </div>
+          <div class="card-controls">
+            <div class="card-total">Audited items <strong id="lvl-total-4">—</strong></div>
+            <div class="card-btns">
+              <button type="button" class="btn btn-scan-4 btn-sm" id="scan-btn-4" disabled>Scan Level 4</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="openAppsBtn" disabled>Windows Apps Settings</button>
+            </div>
+          </div>
+        </div>
+        <div class="audit-tabs" role="tablist">
+          <button type="button" class="audit-tab active" data-audittab="folders">Top AppData\Local Folders</button>
+          <button type="button" class="audit-tab" data-audittab="files">Large Files (≥ 250 MB)</button>
+          <button type="button" class="audit-tab" data-audittab="packages">Store / Appx Packages</button>
+        </div>
+        <div id="wait-4"></div>
+        <div id="result-4"></div>
+        <div class="card-body" id="body-4">
+          <div class="empty-state">Click <b>Scan Level 4</b> to audit large folders, big user files, and Store app storage.</div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Safety Summary -->
+    <section class="safety-card">
+      <div>
+        <h3>Safety & Privacy Guarantees</h3>
+        <ul>
+          <li>Runs 100% locally on <code>127.0.0.1</code> with a random per-session token.</li>
+          <li>The browser can only clear IDs discovered by the local PowerShell scanner — never arbitrary paths.</li>
+          <li>Locked/in-use files are skipped safely instead of aborting cleanup.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Always Protected (Never Auto-Deleted)</h3>
+        <ul>
+          <li><code id="winsxsPath">%SystemDrive%\Windows\WinSxS</code>, Windows Installer, and system directories.</li>
+          <li>Browser bookmarks, saved logins, extensions, and profile data.</li>
+          <li>Android system images used by existing AVDs, active Python installs, and system Store apps.</li>
+        </ul>
+      </div>
+    </section>
+    </div>
+
+    <!-- History & SSD Cost Savings View -->
+    <section id="historyView" class="view-hidden">
+      <div class="history-header">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary btn-sm" id="backToDashBtn">← Back to Dashboard</button>
+          <div>
+            <h2 style="margin:0;font-size:17px">Storage Savings History</h2>
+            <div style="font-size:12px;color:var(--subtle)">Track space reclaimed on this PC & its independent regional SSD replacement value</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn btn-secondary btn-sm" id="toggleManualBtn">+ Add past entry</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn">Clear history</button>
+        </div>
+      </div>
+
+      <!-- Summary Stat Cards -->
+      <div class="history-stats">
+        <div class="hstat">
+          <div class="hstat-label">Total Space Saved</div>
+          <div class="hstat-val green" id="histTotalGB">0.00 GB</div>
+          <div class="hstat-sub" id="histTotalRuns">0 cleanups recorded</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-label">US SSD Value (Amazon.com)</div>
+          <div class="hstat-val blue" id="histValUSD">$0.00</div>
+          <div class="hstat-sub" id="histRateUSDSub">≈ $75 / 1 TB (2026–27 avg)</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-label">India SSD Value (Amazon.in)</div>
+          <div class="hstat-val brown" id="histValINR">₹0</div>
+          <div class="hstat-sub" id="histRateINRSub">≈ ₹8,200 / 1 TB (2026–27 avg)</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-label">Share of a 1 TB SSD</div>
+          <div class="hstat-val" id="histPctTB">0.0%</div>
+          <div class="drive-track" style="height:6px;margin:6px 0 0"><div class="drive-fill" id="histPctBar" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="ssd-footnote">
+        Independent 2026–27 regional 1 TB NVMe SSD averages (not FX-converted):
+        <a href="https://www.amazon.com/s?k=1TB+NVMe+M.2+SSD" target="_blank" rel="noopener">Amazon.com</a> (~$75 / 1 TB) ·
+        <a href="https://www.amazon.in/s?k=1TB+NVMe+M.2+SSD" target="_blank" rel="noopener">Amazon.in</a> (~₹8,200 / 1 TB).
+      </div>
+
+      <!-- Optional Manual Entry Form -->
+      <form class="manual-form" id="manualForm">
+        <div class="price-field" style="min-width:120px">
+          <label for="manGB">Space saved (GB)</label>
+          <input type="number" id="manGB" min="0.01" step="0.01" placeholder="e.g. 13.17" required>
+        </div>
+        <div class="price-field" style="min-width:220px;flex:1">
+          <label for="manLabel">What was cleaned</label>
+          <input type="text" id="manLabel" placeholder="e.g. Windows Update Download Cache" required>
+        </div>
+        <div class="price-field" style="min-width:130px">
+          <label for="manLevel">Level</label>
+          <select id="manLevel">
+            <option value="1">Level 1 · Safe</option>
+            <option value="2">Level 2 · Apps</option>
+            <option value="3">Level 3 · Dev</option>
+            <option value="4">Level 4 · Audit</option>
+            <option value="0" selected>Manual / Past</option>
+          </select>
+        </div>
+        <div class="price-field" style="min-width:140px">
+          <label for="manDate">Date</label>
+          <input type="date" id="manDate">
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Save entry</button>
+      </form>
+
+      <!-- History Table -->
+      <div class="history-table-wrap">
+        <table class="htable">
+          <thead>
+            <tr>
+              <th>Date & Time</th>
+              <th>Level</th>
+              <th>Items Cleaned</th>
+              <th class="num">Space Saved</th>
+              <th class="num">US Value ($)</th>
+              <th class="num">India Value (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="historyTbody">
+            <tr><td colspan="6" class="empty-state">Loading history…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Local Storage Assistant · Built by TechDevoteeIndia · Windows PowerShell 5.1 local helper
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Confirm cleanup</h3>
+        <p id="modalSubtitle"></p>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="modalConfirm">Clear now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API = location.origin;
+    const $ = id => document.getElementById(id);
+
+    let token = null;
+    let isAdmin = false;
+    let scanning = false;
+    let cleaning = false;
+    let poller = null;
+    let cleanPoller = null;
+    let activeDeletingIds = new Set();
+    let currentDeletingId = '';
+    let lastCleanSummary = null; // Preserved across automatic post-clean rescan
+    let isPostCleanRescan = false;
+    let tempMode = 'older24h';
+    let activeLevel = 1;
+    let activeAuditTab = 'folders';
+    let stateData = {
+      drive: null,
+      sessionFreedBytes: 0,
+      levels: { L1: null, L2: null, L3: null, L4: null }
+    };
+    const selected = new Set();
+    const showMissing = { 1: false, 2: false, 3: false };
+    const showProtected = { 1: false, 2: false, 3: false };
+    let pendingConfirmFn = null;
+
+    // Theme handling
+    function syncThemeUI() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      $('themeIcon').textContent = dark ? '☀' : '☾';
+      $('themeLabel').textContent = dark ? 'Light' : 'Dark';
+    }
+    syncThemeUI();
+    $('themeToggle').onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('lsa-theme', next); } catch {}
+      syncThemeUI();
+    };
+
+    function switchLevel(lv) {
+      activeLevel = lv;
+      document.querySelectorAll('[data-level-tab]').forEach(btn => {
+        const isOn = Number(btn.dataset.levelTab) === lv;
+        btn.classList.toggle('active', isOn);
+        btn.setAttribute('aria-selected', isOn ? 'true' : 'false');
+      });
+      for (let i = 1; i <= 4; i++) {
+        $('card-l' + i).classList.toggle('active', i === lv);
+      }
+    }
+
+    function fmt(bytes) {
+      if (!bytes || bytes <= 0) return '0 B';
+      const u = ['B', 'KB', 'MB', 'GB', 'TB'];
+      let i = 0, n = Number(bytes);
+      while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+      return (i === 0 ? n : i >= 3 ? n.toFixed(2) : n.toFixed(1)) + ' ' + u[i];
+    }
+
+    function fmtElapsed(ms) {
+      const s = Math.max(0, Math.round((ms || 0) / 1000));
+      if (s < 60) return s + 's';
+      return Math.floor(s / 60) + 'm ' + (s % 60) + 's';
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    async function api(path, opts = {}) {
+      const headers = Object.assign({}, opts.headers || {});
+      if (token) headers['X-Local-Token'] = token;
+      const res = await fetch(API + path, Object.assign({ cache: 'no-store' }, opts, { headers }));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || ('Request failed (' + res.status + ')'));
+      return data;
+    }
+
+    function updateWaitBanners(show, detailText = '', mode = 'scan') {
+      for (let i = 1; i <= 4; i++) {
+        const el = $('wait-' + i);
+        if (!el) continue;
+        if (!show) {
+          el.innerHTML = '';
+        } else if (mode === 'clean') {
+          el.innerHTML = `
+            <div class="wait-banner deleting">
+              <div class="spinner" aria-hidden="true"></div>
+              <div><b>Deletion in progress, please wait…</b>${detailText ? ' <span style="opacity:.9">(' + esc(detailText) + ')</span>' : ''}</div>
+            </div>`;
+        } else {
+          el.innerHTML = `
+            <div class="wait-banner">
+              <div class="spinner" aria-hidden="true"></div>
+              <div><b>Scan in progress — please wait until the scan finishes.</b>${detailText ? ' <span style="opacity:.85">(' + esc(detailText) + ')</span>' : ''}</div>
+            </div>`;
+        }
+      }
+    }
+
+    function driveLabel() {
+      return stateData.drive?.drive || 'C:';
+    }
+
+    function showCleanSummaryInTopBar(data, refreshing = false) {
+      const pb = $('progressBar');
+      const det = $('progressDetails');
+      const dis = $('progressDismiss');
+      if (!data) {
+        pb.className = 'progress-bar';
+        det.style.display = 'none';
+        det.innerHTML = '';
+        dis.style.display = 'none';
+        return;
+      }
+      const hasFail = (data.outcomes || []).some(o => o.failed > 0);
+      pb.className = 'progress-bar visible ' + (hasFail ? 'warn' : 'done');
+      $('progressFill').style.width = '100%';
+      $('progressTitle').textContent = `Cleared ${data.totalFreedSize}` + (data.realDriveDelta > 0 ? ` · Drive ${driveLabel()} gained ${data.realDriveDeltaFmt}` : '');
+      $('progressMeta').textContent = refreshing ? 'Refreshing sizes…' : '';
+      $('progressPath').textContent = refreshing ? 'Updating remaining folder sizes…' : 'Cleanup complete. Sizes refreshed.';
+      det.innerHTML = (data.outcomes || []).map(o =>
+        `<li><b>${esc(o.name)}</b>: freed ${esc(o.sizeFreed)} (${(o.deleted || 0).toLocaleString()} deleted, ${(o.skipped || 0).toLocaleString()} skipped, ${(o.failed || 0).toLocaleString()} locked/failed) — ${esc(o.note)}</li>`
+      ).join('');
+      det.style.display = 'block';
+      dis.style.display = refreshing ? 'none' : 'inline-flex';
+    }
+
+    function setControlsEnabled(enabled) {
+      const busy = scanning || cleaning;
+      $('scanAllBtn').disabled = !enabled || busy;
+      $('stopScanBtn').disabled = !enabled || !scanning;
+      $('openAppsBtn').disabled = !enabled;
+      $('restartAdminBtn').disabled = !enabled || busy;
+      $('restartStandardBtn').disabled = !enabled || busy;
+      $('restartHelperBtn').disabled = !enabled || cleaning;
+      for (let i = 1; i <= 4; i++) {
+        $('scan-btn-' + i).disabled = !enabled || busy;
+      }
+      // Lock all checkboxes, select buttons, and temp mode buttons while cleaning/scanning
+      document.querySelectorAll('.item-check').forEach(cb => {
+        const isCleanable = cb.dataset.canClean === '1';
+        cb.disabled = !enabled || cleaning || !isCleanable;
+      });
+      document.querySelectorAll('[data-selectall], [data-selectnone], [data-tempmode], [data-uninstall-pkg]').forEach(btn => {
+        btn.disabled = !enabled || busy;
+      });
+      updateSelectionUI();
+    }
+
+    function renderDrive(drive, sessionFreedBytes) {
+      if (!drive || !drive.totalBytes) return;
+      stateData.drive = drive;
+      stateData.sessionFreedBytes = sessionFreedBytes ?? stateData.sessionFreedBytes;
+      const dl = drive.drive || 'C:';
+      $('driveLabel').textContent = `Drive ${dl} Free Space`;
+      $('brandSubtitle').textContent = `Scan and clean your Windows ${dl} drive safely from one dashboard`;
+      $('winsxsPath').textContent = `${dl}\\Windows\\WinSxS`;
+      $('driveFree').innerHTML = `${drive.freeGB.toFixed(2)}<span>GB free</span>`;
+      const fill = $('driveFill');
+      fill.style.width = Math.min(100, Math.max(0, drive.usedPct)) + '%';
+      fill.classList.toggle('warn', drive.usedPct >= 80 && drive.usedPct < 90);
+      fill.classList.toggle('crit', drive.usedPct >= 90);
+      $('driveUsedText').textContent = `${drive.usedGB.toFixed(2)} GB used of ${drive.totalGB.toFixed(2)} GB (${drive.usedPct}%)`;
+
+      const freed = stateData.sessionFreedBytes || 0;
+      const fb = $('sessionFreedBadge');
+      if (freed > 0) {
+        fb.textContent = `+${fmt(freed)} freed this session`;
+        fb.classList.remove('hidden');
+      } else {
+        fb.classList.add('hidden');
+      }
+    }
+
+    function updateSelectionUI() {
+      let grandReclaim = 0;
+      let anyScanned = false;
+      for (let lv = 1; lv <= 3; lv++) {
+        const lObj = stateData.levels['L' + lv];
+        const items = lObj?.items || [];
+        if (lObj && lObj.state === 'completed') anyScanned = true;
+        const reclaim = lObj?.reclaimableBytes || 0;
+        grandReclaim += reclaim;
+
+        const cleanable = items.filter(x => x.canClean);
+        const selItems = cleanable.filter(x => selected.has(x.id));
+        const selBytes = selItems.reduce((a, x) => a + (x.bytes || 0), 0);
+
+        $('sel-summary-' + lv).textContent = selItems.length
+          ? `${selItems.length} selected (${fmt(selBytes)})`
+          : '0 selected';
+
+        const chipSel = $('sum-sel-' + lv);
+        if (chipSel) {
+          chipSel.textContent = selItems.length ? `${selItems.length} selected · ${fmt(selBytes)}` : '';
+        }
+
+        const clrBtn = $('clear-btn-' + lv);
+        clrBtn.disabled = !token || scanning || cleaning || selItems.length === 0;
+        clrBtn.textContent = selItems.length
+          ? `Clear Selected (${fmt(selBytes)})`
+          : 'Clear Selected';
+      }
+      $('reclaimTotalText').textContent = anyScanned
+        ? `Total detected across Levels 1–3: ${fmt(grandReclaim)}`
+        : 'Scan to discover reclaimable space';
+    }
+
+    function renderSummaryChips() {
+      for (let lv = 1; lv <= 4; lv++) {
+        const lObj = stateData.levels['L' + lv];
+        const stEl = $('sum-state-' + lv);
+        const szEl = $('sum-size-' + lv);
+        const subEl = $('sum-sub-' + lv);
+        if (!lObj || lObj.state === 'idle') {
+          stEl.textContent = 'Idle';
+          szEl.textContent = '—';
+          continue;
+        }
+        if (lObj.state === 'scanning') {
+          stEl.textContent = 'Scanning…';
+          continue;
+        }
+        if (lObj.state === 'cancelled') {
+          stEl.textContent = 'Stopped';
+          szEl.textContent = '—';
+          continue;
+        }
+        if (lObj.state === 'failed') {
+          stEl.textContent = 'Error';
+          szEl.textContent = '—';
+          continue;
+        }
+        stEl.textContent = lObj.lastScanned ? lObj.lastScanned : 'Done';
+        if (lv <= 3) {
+          szEl.textContent = fmt(lObj.reclaimableBytes || 0);
+          const cleanCnt = (lObj.items || []).filter(x => x.canClean).length;
+          subEl.textContent = cleanCnt === 0 ? 'Nothing to clear' : `${cleanCnt} cleanable item${cleanCnt > 1 ? 's' : ''}`;
+        } else {
+          const fc = (lObj.auditFolders || []).length;
+          const lc = (lObj.auditFiles || []).length;
+          const pc = (lObj.auditPackages || []).length;
+          szEl.textContent = `${fc + lc + pc} items`;
+          subEl.textContent = `${fc} folders · ${lc} big files · ${pc} apps`;
+        }
+      }
+    }
+
+    function renderLevelCard(lv, autoSelectDefaults = false) {
+      const lObj = stateData.levels['L' + lv];
+      const body = $('body-' + lv);
+      const totalEl = $('lvl-total-' + lv);
+
+      if (!lObj || (lObj.state === 'idle' && (!lObj.items || !lObj.items.length))) {
+        totalEl.textContent = '—';
+        return;
+      }
+
+      if (lv === 4) {
+        renderAuditCard();
+        return;
+      }
+
+      const items = lObj.items || [];
+      totalEl.textContent = fmt(lObj.reclaimableBytes || 0);
+
+      if (autoSelectDefaults) {
+        for (const it of items) {
+          if (it.canClean && it.defaultChecked) selected.add(it.id);
+        }
+      }
+
+      const present = items.filter(x => x.exists);
+      const missing = items.filter(x => !x.exists);
+      // Keep cleanable items + Admin-required actionable items (like Windows Update cache) visible at top
+      const actionable = present.filter(x => x.canClean || x.badge === 'Admin required');
+      const readonlyItems = present.filter(x => !x.canClean && x.badge !== 'Admin required');
+      const maxBytes = Math.max(1, ...present.map(x => x.bytes || 0));
+
+      if (!present.length && !missing.length) {
+        const msg = lObj.state === 'scanning' ? 'Measuring items — please wait…' : lObj.state === 'cancelled' ? 'Scan stopped. Click Scan Level ' + lv + ' to run again.' : 'No items found for this level.';
+        body.innerHTML = `<div class="empty-state">${msg}</div>`;
+        updateSelectionUI();
+        return;
+      }
+
+      const buildRow = it => {
+        const isChecked = it.canClean && selected.has(it.id);
+        const pct = it.exists && it.bytes > 0 ? Math.max(3, Math.round((it.bytes / maxBytes) * 100)) : 0;
+        const tone = it.badgeTone || 'muted';
+        const copyHint = (it.description || '').includes('winget uninstall')
+          ? `<button type="button" class="btn btn-ghost btn-xs" data-copy="${esc((it.description.match(/winget uninstall[^\)]+/) || [''])[0].replace(/\.$/, ''))}">Copy winget cmd</button>`
+          : '';
+        const adminHint = (!isAdmin && it.badge === 'Admin required')
+          ? `<button type="button" class="btn btn-admin btn-xs" data-restart-admin="1">Restart as Admin</button>`
+          : '';
+        const isDeletingThis = cleaning && (activeDeletingIds.has(it.id) || currentDeletingId === it.id);
+        const delBadge = isDeletingThis
+          ? `<span class="deleting-pill">${currentDeletingId === it.id ? 'Deleting…' : 'Queued to delete'}</span>`
+          : '';
+        return `
+          <div class="item-row ${it.exists ? '' : 'missing'}">
+            <input type="checkbox" class="item-check" data-lv="${lv}" data-id="${esc(it.id)}" data-can-clean="${it.canClean ? '1' : '0'}"
+              ${isChecked ? 'checked' : ''} ${(it.canClean && !cleaning) ? '' : 'disabled'}
+              aria-label="${esc(it.name)}">
+            <div>
+              <div class="item-head">
+                <span class="item-name">${esc(it.name)}</span>
+                ${it.badge ? `<span class="badge ${tone}">${esc(it.badge)}</span>` : ''}
+                ${(lv >= 2 && it.exists && it.recTag) ? `<span class="rec-tag ${esc(it.recTone || 'opt')}">${esc(it.recTag)}</span>` : ''}
+                ${delBadge}
+                ${adminHint}
+              </div>
+              <div class="item-path-row">
+                <span class="item-path">${esc(it.path)}</span>
+                ${it.exists ? `<button type="button" class="btn btn-ghost btn-xs" data-open="${esc(it.id)}">Open</button>` : ''}
+                ${copyHint}
+              </div>
+              <div class="item-desc">${esc(it.description || '')}</div>
+            </div>
+            <div class="item-size-col">
+              <div class="item-size">${it.exists ? esc(it.size) : '—'}</div>
+              <div class="item-files">${it.exists && it.files ? it.files.toLocaleString() + ' file' + (it.files === 1 ? '' : 's') : (it.exists ? 'Empty' : 'Not found')}</div>
+              ${pct > 0 ? `<div class="size-bar"><div class="size-bar-fill" style="width:${pct}%"></div></div>` : ''}
+            </div>
+          </div>`;
+      };
+
+      let html = actionable.length
+        ? actionable.map(buildRow).join('')
+        : `<div class="empty-state">Nothing to clean here right now.</div>`;
+
+      if (readonlyItems.length) {
+        const roOpen = !!showProtected[lv];
+        const roBytes = readonlyItems.reduce((a, x) => a + (x.bytes || 0), 0);
+        const roMeta = `${readonlyItems.length} item${readonlyItems.length === 1 ? '' : 's'}${roBytes > 0 ? ' · ' + fmt(roBytes) : ''}`;
+        html += `
+          <div class="missing-toggle">
+            <button type="button" class="collapse-btn protected" data-toggle-protected="${lv}" aria-expanded="${roOpen}">
+              <span>${roOpen ? '▾ Hide' : '▸ Show'} protected / read-only items</span>
+              <span class="collapse-meta">${roMeta}</span>
+            </button>
+            <div class="missing-list ${roOpen ? '' : 'hidden'}">${readonlyItems.map(buildRow).join('')}</div>
+          </div>`;
+      }
+
+      if (missing.length) {
+        const open = !!showMissing[lv];
+        html += `
+          <div class="missing-toggle">
+            <button type="button" class="collapse-btn" data-toggle-missing="${lv}" aria-expanded="${open}">
+              <span>${open ? '▾ Hide' : '▸ Show'} locations not found on this PC</span>
+              <span class="collapse-meta">${missing.length}</span>
+            </button>
+            <div class="missing-list ${open ? '' : 'hidden'}">${missing.map(buildRow).join('')}</div>
+          </div>`;
+      }
+
+      body.innerHTML = html;
+      updateSelectionUI();
+    }
+
+    function renderAuditCard() {
+      const lObj = stateData.levels.L4;
+      const body = $('body-4');
+      if (!lObj || lObj.state === 'idle') return;
+
+      const folders = lObj.auditFolders || [];
+      const files = lObj.auditFiles || [];
+      const pkgs = lObj.auditPackages || [];
+      $('lvl-total-4').textContent = (folders.length + files.length + pkgs.length) || '0';
+
+      if (activeAuditTab === 'folders') {
+        if (!folders.length) {
+          const msg = lObj.state === 'scanning' ? 'Scanning AppData\\Local folders — please wait…' : lObj.state === 'cancelled' ? 'Scan stopped. Click Scan Level 4 to run again.' : 'No folders ≥ 50 MB found.';
+          body.innerHTML = `<div class="empty-state">${msg}</div>`;
+          return;
+        }
+        const maxB = Math.max(1, ...folders.map(x => x.bytes || 0));
+        body.innerHTML = folders.map(f => {
+          const pct = Math.max(3, Math.round((f.bytes / maxB) * 100));
+          return `
+            <div class="audit-row">
+              <div>
+                <div class="item-head">
+                  <span class="item-name">${esc(f.name)}</span>
+                  <span class="rec-tag no">Not removable from here · Audit only</span>
+                </div>
+                <div class="item-path-row"><span class="item-path">${esc(f.path)}</span></div>
+                <div class="audit-bar-wrap"><div class="audit-bar-fill" style="width:${pct}%"></div></div>
+              </div>
+              <div class="item-size-col">
+                <div class="item-size">${esc(f.size)}</div>
+                <div class="item-files">${(f.files || 0).toLocaleString()} files</div>
+              </div>
+              <div><button type="button" class="btn btn-secondary btn-xs" data-open="${esc(f.id)}">Open</button></div>
+            </div>`;
+        }).join('');
+      } else if (activeAuditTab === 'files') {
+        if (!files.length) {
+          const msg = lObj.state === 'scanning' ? 'Searching user folders for large files — please wait…' : lObj.state === 'cancelled' ? 'Scan stopped. Click Scan Level 4 to run again.' : 'No files ≥ 250 MB found in Downloads, Documents, Desktop, or Videos.';
+          body.innerHTML = `<div class="empty-state">${msg}</div>`;
+          return;
+        }
+        const maxB = Math.max(1, ...files.map(x => x.bytes || 0));
+        body.innerHTML = files.map(f => {
+          const pct = Math.max(3, Math.round((f.bytes / maxB) * 100));
+          return `
+            <div class="audit-row">
+              <div>
+                <div class="item-head">
+                  <span class="item-name">${esc(f.name)}</span>
+                  <span class="rec-tag no">Not removable from here · Manual review</span>
+                </div>
+                <div class="item-path-row"><span class="item-path">${esc(f.path)}</span></div>
+                <div class="audit-bar-wrap"><div class="audit-bar-fill" style="width:${pct}%"></div></div>
+              </div>
+              <div class="item-size-col">
+                <div class="item-size">${esc(f.size)}</div>
+                <div class="item-files">${esc(f.modified || '')}</div>
+              </div>
+              <div><button type="button" class="btn btn-secondary btn-xs" data-open="${esc(f.id)}">Reveal</button></div>
+            </div>`;
+        }).join('');
+      } else {
+        if (!pkgs.length) {
+          const msg = lObj.state === 'scanning' ? 'Auditing Store / Appx packages — please wait…' : lObj.state === 'cancelled' ? 'Scan stopped. Click Scan Level 4 to run again.' : 'No Store / Appx package data ≥ 25 MB found.';
+          body.innerHTML = `<div class="empty-state">${msg}</div>`;
+          return;
+        }
+        const maxB = Math.max(1, ...pkgs.map(x => x.bytes || 0));
+        body.innerHTML = pkgs.map(p => {
+          const pct = Math.max(3, Math.round((p.bytes / maxB) * 100));
+          return `
+            <div class="audit-row">
+              <div>
+                <div class="item-head">
+                  <span class="item-name">${esc(p.name)}</span>
+                  <span class="badge ${p.isSystem ? 'muted' : 'review'}">${p.isSystem ? 'System · Protected' : 'User app'}</span>
+                  <span class="rec-tag ${p.canClean ? 'opt' : 'no'}">${p.canClean ? 'Optional · Review before uninstalling' : 'Not removable from here'}</span>
+                </div>
+                <div class="item-path-row"><span class="item-path">${esc(p.familyName)}</span></div>
+                <div class="audit-bar-wrap"><div class="audit-bar-fill" style="width:${pct}%"></div></div>
+              </div>
+              <div class="item-size-col">
+                <div class="item-size">${esc(p.size)}</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+                <button type="button" class="btn btn-secondary btn-xs" data-open="${esc(p.id)}">Open</button>
+                ${p.canClean ? `<button type="button" class="btn btn-danger btn-xs" data-uninstall-pkg="${esc(p.id)}">Uninstall</button>` : ''}
+              </div>
+            </div>`;
+        }).join('');
+      }
+    }
+
+    function renderResultBanner(lv, data, isError = false) {
+      const container = $('result-' + lv);
+      if (!data) { container.innerHTML = ''; return; }
+      if (isError) {
+        container.innerHTML = `
+          <div class="result-banner err">
+            <div><b>Cleanup error:</b> ${esc(data.message || 'Unknown error')}</div>
+            <button type="button" class="btn btn-ghost btn-xs" data-dismiss="${lv}">Dismiss</button>
+          </div>`;
+        return;
+      }
+      const hasFail = (data.outcomes || []).some(o => o.failed > 0);
+      const cls = hasFail ? 'warn' : '';
+      const details = (data.outcomes || []).map(o =>
+        `<li><b>${esc(o.name)}</b>: freed ${esc(o.sizeFreed)} (${o.deleted} deleted, ${o.skipped} skipped, ${o.failed} locked/failed) — ${esc(o.note)}</li>`
+      ).join('');
+      container.innerHTML = `
+        <div class="result-banner ${cls}">
+          <div>
+            <b>Cleared ${esc(data.totalFreedSize)}</b>
+            ${data.realDriveDelta > 0 ? ` · Drive ${esc(driveLabel())} gained ${esc(data.realDriveDeltaFmt)}` : ''}
+            <ul>${details}</ul>
+          </div>
+          <button type="button" class="btn btn-ghost btn-xs" data-dismiss="${lv}">Dismiss</button>
+        </div>`;
+    }
+
+    const USD_PER_TB = 75;    // 2026–27 Amazon.com 1 TB Gen4 NVMe SSD avg
+    const INR_PER_TB = 8200;  // 2026–27 Amazon.in 1 TB Gen4 NVMe SSD avg
+    let historyData = { entries: [], totalBytes: 0, totalGB: 0, totalRuns: 0 };
+    let currentView = 'dashboard';
+
+    function fmtUSD(v) {
+      return '$' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtINR(v) {
+      return '₹' + Number(v || 0).toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    }
+    function bytesToUSD(bytes) { return (Number(bytes || 0) / (1024 ** 3) / 1024) * USD_PER_TB; }
+    function bytesToINR(bytes) { return (Number(bytes || 0) / (1024 ** 3) / 1024) * INR_PER_TB; }
+
+    function showView(view) {
+      currentView = view;
+      $('dashboardView').classList.toggle('view-hidden', view !== 'dashboard');
+      $('historyView').classList.toggle('view-hidden', view !== 'history');
+      if (view === 'history') {
+        loadHistory();
+      }
+    }
+
+    function renderHistory() {
+      const totalBytes = Number(historyData.totalBytes || 0);
+      const totalGB = totalBytes / (1024 ** 3);
+      const usdPerGB = USD_PER_TB / 1024;
+      const inrPerGB = INR_PER_TB / 1024;
+      const pctTB = Math.min(100, (totalGB / 1024) * 100);
+
+      $('histTotalGB').textContent = fmt(totalBytes);
+      $('histTotalRuns').textContent = `${historyData.totalRuns || 0} cleanup${historyData.totalRuns === 1 ? '' : 's'} recorded`;
+      $('histValUSD').textContent = fmtUSD(bytesToUSD(totalBytes));
+      $('histRateUSDSub').textContent = `≈ ${fmtUSD(USD_PER_TB)} / 1 TB ($${usdPerGB.toFixed(3)}/GB · 2026–27)`;
+      $('histValINR').textContent = fmtINR(bytesToINR(totalBytes));
+      $('histRateINRSub').textContent = `≈ ${fmtINR(INR_PER_TB)} / 1 TB (₹${inrPerGB.toFixed(2)}/GB · 2026–27)`;
+      $('histPctTB').textContent = `${pctTB.toFixed(2)}%`;
+      $('histPctBar').style.width = Math.max(totalBytes > 0 ? 1 : 0, pctTB) + '%';
+
+      const hb = $('historyBadge');
+      if (totalBytes > 0) {
+        hb.textContent = fmt(totalBytes);
+        hb.style.display = 'inline-block';
+      } else {
+        hb.style.display = 'none';
+      }
+
+      const tb = $('historyTbody');
+      const entries = historyData.entries || [];
+      if (!entries.length) {
+        tb.innerHTML = `<tr><td colspan="6" class="empty-state">No cleanups recorded yet. Clear items from the dashboard (or click <b>+ Add past entry</b>) to start tracking savings and SSD value.</td></tr>`;
+        return;
+      }
+      tb.innerHTML = entries.map(e => {
+        const lv = Number(e.level || 0);
+        const lvLabel = lv >= 1 && lv <= 4 ? `Level ${lv}` : 'Manual';
+        const itemsText = (e.items || []).map(it =>
+          `<div><b>${esc(it.name)}</b> <span style="color:var(--subtle)">(${fmt(it.bytes)}${it.deleted ? ` · ${Number(it.deleted).toLocaleString()} files` : ''})</span></div>`
+        ).join('') || '—';
+        return `
+          <tr>
+            <td style="white-space:nowrap;color:var(--muted)">${esc(e.dateLabel || '')}</td>
+            <td><span class="lv-tag t${lv}">${lvLabel}</span></td>
+            <td>${itemsText}</td>
+            <td class="num"><b>${fmt(e.freedBytes)}</b></td>
+            <td class="num" style="color:var(--l2);font-weight:700">${fmtUSD(bytesToUSD(e.freedBytes))}</td>
+            <td class="num" style="color:var(--l3);font-weight:700">${fmtINR(bytesToINR(e.freedBytes))}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    async function loadHistory() {
+      if (!token) return;
+      try {
+        historyData = await api('/api/history');
+        renderHistory();
+      } catch (e) {
+        $('historyTbody').innerHTML = `<tr><td colspan="6" class="empty-state">Could not load history: ${esc(e.message)}</td></tr>`;
+      }
+    }
+
+    async function connect() {
+      try {
+        const j = await api('/api/session');
+        token = j.token;
+        isAdmin = !!j.isAdmin;
+        $('appVer').textContent = 'v' + (j.version || '1.0.0');
+        $('connDot').classList.add('ok');
+        $('connText').textContent = isAdmin ? 'Connected · Admin' : 'Connected · Standard';
+        $('restartAdminBtn').style.display = isAdmin ? 'none' : 'inline-flex';
+        $('restartStandardBtn').style.display = isAdmin ? 'inline-flex' : 'none';
+        renderDrive(j.drive, j.sessionFreedBytes);
+        setControlsEnabled(true);
+        loadHistory();
+      } catch (e) {
+        $('connDot').classList.add('err');
+        $('connText').textContent = 'Not connected';
+        $('driveUsedText').textContent = 'Close this tab and run Start-LocalStorageAssistant.bat again.';
+        setControlsEnabled(false);
+      }
+    }
+
+    function waitAndReloadSameTab(oldToken, expectedAdmin = null) {
+      let attempts = 0;
+      const maxAttempts = 40; // ~14s
+      const timer = setInterval(async () => {
+        attempts++;
+        try {
+          const r = await fetch(API + '/api/session', { cache: 'no-store' });
+          if (r.ok) {
+            const j = await r.json();
+            const modeMatches = (expectedAdmin === null) || (Boolean(j.isAdmin) === expectedAdmin);
+            if (j && j.token && j.token !== oldToken && modeMatches) {
+              clearInterval(timer);
+              location.reload();
+              return;
+            }
+          }
+        } catch {}
+        if (attempts >= maxAttempts) {
+          clearInterval(timer);
+          $('connDot').className = 'dot err';
+          $('connText').textContent = 'Reconnect timed out';
+          $('driveUsedText').textContent = 'If a new tab opened, use that — or run Start-LocalStorageAssistant.bat again.';
+          showToast('Timed out waiting for restarted helper.');
+        }
+      }, 350);
+    }
+
+    async function restartHelper() {
+      if (!token || cleaning) return;
+      const oldToken = token;
+      $('restartHelperBtn').disabled = true;
+      showToast('Restarting local helper…');
+      try {
+        const res = await api('/api/restart', { method: 'POST' });
+        if (res.started) {
+          token = null;
+          $('connDot').className = 'dot';
+          $('connText').textContent = 'Restarting…';
+          $('restartAdminBtn').style.display = 'none';
+          $('restartStandardBtn').style.display = 'none';
+          $('driveUsedText').textContent = 'Waiting for restarted helper to come back on this page…';
+          setControlsEnabled(false);
+          waitAndReloadSameTab(oldToken, null);
+        } else {
+          showToast(res.error || 'Could not restart helper.');
+          setControlsEnabled(true);
+        }
+      } catch (e) {
+        showToast('Could not restart helper: ' + e.message);
+        setControlsEnabled(true);
+      }
+    }
+
+    async function restartAsStandard() {
+      if (!token || scanning || cleaning || !isAdmin) return;
+      const oldToken = token;
+      $('restartStandardBtn').disabled = true;
+      showToast('Switching back to Standard mode…');
+      try {
+        const res = await api('/api/restart-standard', { method: 'POST' });
+        if (res.alreadyStandard) {
+          isAdmin = false;
+          $('restartStandardBtn').style.display = 'none';
+          $('restartAdminBtn').style.display = 'inline-flex';
+          $('connText').textContent = 'Connected · Standard';
+          return;
+        }
+        if (res.started) {
+          token = null;
+          $('connDot').className = 'dot';
+          $('connText').textContent = 'Switching to Standard…';
+          $('restartStandardBtn').style.display = 'none';
+          $('driveUsedText').textContent = 'Waiting for Standard-mode helper — this page will reload automatically…';
+          setControlsEnabled(false);
+          showToast('Reloading this page in Standard mode…');
+          waitAndReloadSameTab(oldToken, false);
+        } else {
+          showToast(res.error || 'Could not switch to Standard mode.');
+          setControlsEnabled(true);
+        }
+      } catch (e) {
+        showToast('Could not switch to Standard mode: ' + e.message);
+        setControlsEnabled(true);
+      }
+    }
+
+    async function restartAsAdmin() {
+      if (!token || scanning || cleaning || isAdmin) return;
+      const oldToken = token;
+      $('restartAdminBtn').disabled = true;
+      showToast('Approve the Windows UAC prompt to relaunch as Admin…');
+      try {
+        const res = await api('/api/restart-admin', { method: 'POST' });
+        if (res.alreadyAdmin) {
+          isAdmin = true;
+          $('restartAdminBtn').style.display = 'none';
+          $('connText').textContent = 'Connected · Admin';
+          return;
+        }
+        if (res.started) {
+          token = null;
+          $('connDot').className = 'dot';
+          $('connText').textContent = 'Relaunching as Admin…';
+          $('restartAdminBtn').style.display = 'none';
+          $('driveUsedText').textContent = 'Waiting for elevated helper — this page will reload automatically…';
+          setControlsEnabled(false);
+          showToast('Reloading this page as Administrator…');
+          waitAndReloadSameTab(oldToken, true);
+        } else {
+          showToast(res.error || 'Elevation cancelled — staying in Standard mode.');
+          setControlsEnabled(true);
+        }
+      } catch (e) {
+        showToast('Could not restart as Admin: ' + e.message);
+        setControlsEnabled(true);
+      }
+    }
+
+    let pendingLevels = [];
+    async function startScan(levels = [1, 2, 3, 4], preserveSelection = false, keepCleanBanner = false) {
+      if (!token || scanning || cleaning) return;
+      scanning = true;
+      isPostCleanRescan = keepCleanBanner;
+      pendingLevels = levels;
+      if (!preserveSelection) {
+        for (const lv of levels) {
+          const prev = stateData.levels['L' + lv]?.items || [];
+          for (const it of prev) selected.delete(it.id);
+        }
+      }
+      if (!keepCleanBanner) {
+        lastCleanSummary = null;
+        $('progressDetails').style.display = 'none';
+        $('progressDetails').innerHTML = '';
+        $('progressDismiss').style.display = 'none';
+      }
+      setControlsEnabled(true);
+      if (keepCleanBanner && lastCleanSummary) {
+        showCleanSummaryInTopBar(lastCleanSummary, true);
+        updateWaitBanners(true, 'Refreshing sizes after cleanup');
+      } else {
+        updateWaitBanners(true, levels.length === 4 ? 'Scanning all 4 levels' : 'Scanning Level ' + levels.join(', '));
+        const pb = $('progressBar');
+        pb.className = 'progress-bar visible';
+        $('progressTitle').textContent = levels.length === 4 ? 'Scanning all levels…' : `Scanning Level ${levels.join(', ')}…`;
+        $('progressMeta').textContent = 'Starting…';
+        $('progressFill').style.width = '5%';
+        $('progressPath').textContent = 'Preparing scan…';
+      }
+
+      try {
+        await api('/api/scan-start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ levels, tempMode })
+        });
+        if (poller) clearInterval(poller);
+        poller = setInterval(pollScan, 450);
+        await pollScan();
+      } catch (e) {
+        scanning = false;
+        isPostCleanRescan = false;
+        updateWaitBanners(false);
+        const pb = $('progressBar');
+        pb.className = 'progress-bar visible err';
+        $('progressTitle').textContent = 'Scan failed';
+        $('progressPath').textContent = e.message;
+        $('progressDismiss').style.display = 'inline-flex';
+        setControlsEnabled(true);
+      }
+    }
+
+    async function pollScan() {
+      try {
+        const j = await api('/api/scan-status');
+        stateData.levels = j.levels || stateData.levels;
+        renderDrive(j.drive, j.sessionFreedBytes);
+
+        const pct = j.total ? Math.min(100, Math.round(((j.completed || 0) / j.total) * 100)) : 0;
+        const pb = $('progressBar');
+        const isDone = ['completed', 'cancelled', 'failed'].includes(j.state);
+
+        if (isPostCleanRescan && lastCleanSummary) {
+          showCleanSummaryInTopBar(lastCleanSummary, !isDone);
+          if (j.state === 'running') {
+            updateWaitBanners(true, `Refreshing sizes… ${j.completed || 0}/${j.total || 0}`);
+          } else {
+            updateWaitBanners(false);
+          }
+        } else {
+          $('progressFill').style.width = pct + '%';
+          $('progressMeta').textContent = `${j.completed || 0} / ${j.total || 0} · ${fmtElapsed(j.elapsedMs)}`;
+          $('progressPath').textContent = j.current || j.message || '';
+
+          if (j.state === 'running') {
+            $('progressTitle').textContent = `Scanning your ${driveLabel()} drive…`;
+            pb.className = 'progress-bar visible';
+            updateWaitBanners(true, `${j.completed || 0}/${j.total || 0} · ${fmtElapsed(j.elapsedMs)}`);
+          } else if (j.state === 'completed') {
+            $('progressTitle').textContent = 'Scan complete';
+            pb.className = 'progress-bar visible done';
+            $('progressDismiss').style.display = 'inline-flex';
+            updateWaitBanners(false);
+          } else if (j.state === 'cancelled') {
+            $('progressTitle').textContent = 'Scan stopped';
+            pb.className = 'progress-bar visible';
+            $('progressDismiss').style.display = 'inline-flex';
+            updateWaitBanners(false);
+          } else if (j.state === 'failed') {
+            $('progressTitle').textContent = 'Scan encountered an error';
+            pb.className = 'progress-bar visible err';
+            $('progressDismiss').style.display = 'inline-flex';
+            updateWaitBanners(false);
+          }
+        }
+
+        renderSummaryChips();
+        for (let lv = 1; lv <= 4; lv++) {
+          renderLevelCard(lv, isDone && pendingLevels.includes(lv));
+        }
+
+        if (isDone) {
+          clearInterval(poller);
+          poller = null;
+          scanning = false;
+          isPostCleanRescan = false;
+          setControlsEnabled(true);
+        }
+      } catch (e) {
+        clearInterval(poller);
+        poller = null;
+        scanning = false;
+        isPostCleanRescan = false;
+        updateWaitBanners(false);
+        $('progressBar').className = 'progress-bar visible err';
+        $('progressTitle').textContent = 'Lost connection to helper';
+        $('progressPath').textContent = e.message;
+        $('connDot').className = 'dot err';
+        $('connText').textContent = 'Disconnected';
+        setControlsEnabled(false);
+      }
+    }
+
+    async function stopScan() {
+      if (!scanning) return;
+      $('stopScanBtn').disabled = true;
+      $('progressTitle').textContent = 'Stopping scan…';
+      try { await api('/api/scan-stop', { method: 'POST' }); } catch {}
+    }
+
+    function openConfirmModal(title, subtitle, items, warningText, confirmLabel, onConfirm) {
+      $('modalTitle').textContent = title;
+      $('modalSubtitle').textContent = subtitle;
+      $('modalBody').innerHTML =
+        items.map(it => `
+          <div class="modal-item">
+            <div>
+              <div class="modal-item-name">${esc(it.name)}</div>
+              <div class="modal-item-path">${esc(it.path)}</div>
+            </div>
+            <div class="modal-item-size">${esc(it.size || '—')}</div>
+          </div>`).join('') +
+        (warningText ? `<div class="modal-warn">${esc(warningText)}</div>` : '');
+      $('modalConfirm').textContent = confirmLabel || 'Clear now';
+      pendingConfirmFn = onConfirm;
+      $('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      $('modalBackdrop').classList.remove('open');
+      pendingConfirmFn = null;
+    }
+
+    async function runCleanup(lv, ids) {
+      if (!token || scanning || cleaning) return;
+      cleaning = true;
+      activeDeletingIds = new Set(ids);
+      currentDeletingId = ids[0] || '';
+      lastCleanSummary = null;
+      renderResultBanner(lv, null);
+      setControlsEnabled(true);
+      for (let i = 1; i <= 4; i++) renderLevelCard(i, false);
+
+      const pb = $('progressBar');
+      pb.className = 'progress-bar visible cleaning';
+      $('progressDetails').style.display = 'none';
+      $('progressDetails').innerHTML = '';
+      $('progressDismiss').style.display = 'none';
+      $('progressTitle').innerHTML = `<span class="wait-dot"></span>Deletion in progress, please wait…`;
+      $('progressMeta').textContent = `0 / ${ids.length} items`;
+      $('progressFill').style.width = '3%';
+      $('progressPath').textContent = 'Starting deletion…';
+      updateWaitBanners(true, `0 / ${ids.length} items`, 'clean');
+
+      try {
+        await api('/api/clean-start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids, level: lv, tempMode })
+        });
+        if (cleanPoller) clearInterval(cleanPoller);
+        cleanPoller = setInterval(() => pollClean(lv, ids), 400);
+        await pollClean(lv, ids);
+      } catch (e) {
+        cleaning = false;
+        activeDeletingIds.clear();
+        currentDeletingId = '';
+        updateWaitBanners(false);
+        pb.className = 'progress-bar visible err';
+        $('progressTitle').textContent = 'Cleanup failed';
+        $('progressPath').textContent = e.message;
+        $('progressDismiss').style.display = 'inline-flex';
+        for (let i = 1; i <= 4; i++) renderLevelCard(i, false);
+        showToast('Cleanup failed: ' + e.message);
+        setControlsEnabled(true);
+      }
+    }
+
+    async function pollClean(lv, ids) {
+      try {
+        const j = await api('/api/clean-status');
+        renderDrive(j.drive, j.sessionFreedBytes);
+        currentDeletingId = j.currentId || '';
+
+        const est = Number(j.estimatedBytes || 0);
+        const freed = Number(j.bytesFreed || 0);
+        const pct = est > 0
+          ? Math.min(99, Math.max(3, Math.round((freed / est) * 100)))
+          : (j.itemTotal ? Math.min(99, Math.round(((j.itemIndex || 0) / j.itemTotal) * 100)) : 5);
+
+        const pb = $('progressBar');
+        if (j.state === 'running') {
+          pb.className = 'progress-bar visible cleaning';
+          $('progressTitle').innerHTML = `<span class="wait-dot"></span>Deletion in progress, please wait…`;
+          $('progressMeta').textContent = `${pct}% · ${(j.filesDeleted || 0).toLocaleString()} deleted · ${j.bytesFreedFmt} freed · ${fmtElapsed(j.elapsedMs)}`;
+          $('progressFill').style.width = pct + '%';
+          $('progressPath').textContent = j.current || 'Deleting selected items…';
+          updateWaitBanners(true, `${(j.filesDeleted || 0).toLocaleString()} deleted · ${j.bytesFreedFmt} freed · ${fmtElapsed(j.elapsedMs)}`, 'clean');
+          renderLevelCard(lv, false);
+          return;
+        }
+
+        // Completed or failed
+        clearInterval(cleanPoller);
+        cleanPoller = null;
+        cleaning = false;
+        activeDeletingIds.clear();
+        currentDeletingId = '';
+        updateWaitBanners(false);
+
+        if (j.state === 'completed' && j.result) {
+          for (const id of ids) selected.delete(id);
+          lastCleanSummary = j.result;
+          renderDrive(j.result.drive, j.result.sessionFreedBytes);
+          showCleanSummaryInTopBar(j.result, true);
+          showToast(`Cleared ${j.result.totalFreedSize}!`);
+          loadHistory();
+          setControlsEnabled(true);
+          // Re-scan affected level while preserving the cleared summary in the top bar
+          await startScan([lv], true, true);
+        } else {
+          pb.className = 'progress-bar visible err';
+          $('progressTitle').textContent = 'Cleanup failed';
+          $('progressMeta').textContent = fmtElapsed(j.elapsedMs);
+          $('progressPath').textContent = j.error || j.current || 'Unknown error';
+          $('progressDismiss').style.display = 'inline-flex';
+          for (let i = 1; i <= 4; i++) renderLevelCard(i, false);
+          showToast('Cleanup failed: ' + (j.error || 'Unknown error'));
+          setControlsEnabled(true);
+        }
+      } catch (e) {
+        clearInterval(cleanPoller);
+        cleanPoller = null;
+        cleaning = false;
+        activeDeletingIds.clear();
+        currentDeletingId = '';
+        updateWaitBanners(false);
+        $('progressBar').className = 'progress-bar visible err';
+        $('progressTitle').textContent = 'Lost connection during cleanup';
+        $('progressPath').textContent = e.message;
+        $('progressDismiss').style.display = 'inline-flex';
+        for (let i = 1; i <= 4; i++) renderLevelCard(i, false);
+        setControlsEnabled(false);
+      }
+    }
+
+    function requestClearLevel(lv) {
+      const lObj = stateData.levels['L' + lv];
+      const items = (lObj?.items || []).filter(x => x.canClean && selected.has(x.id));
+      if (!items.length) return;
+      const totalBytes = items.reduce((a, x) => a + (x.bytes || 0), 0);
+      const warn = lv === 1
+        ? (tempMode === 'all'
+            ? 'Temp filter is set to "All unlocked files". Any currently locked/in-use files are skipped safely.'
+            : 'For Windows Temp, only files older than 24 hours are removed. Locked files are skipped safely.')
+        : lv === 2
+        ? 'Close Adobe Acrobat, browsers, or the updater app before clearing for best results.'
+        : 'These developer tool folders are removed permanently. Ensure you do not actively need them.';
+      openConfirmModal(
+        `Clear ${items.length} item${items.length > 1 ? 's' : ''} in Level ${lv}?`,
+        `Estimated space to reclaim: ${fmt(totalBytes)}`,
+        items,
+        warn,
+        `Clear ${fmt(totalBytes)}`,
+        () => runCleanup(lv, items.map(x => x.id))
+      );
+    }
+
+    function requestUninstallPackage(id) {
+      const pkg = (stateData.levels.L4?.auditPackages || []).find(p => p.id === id);
+      if (!pkg) return;
+      openConfirmModal(
+        `Uninstall ${pkg.name}?`,
+        `Removes this Microsoft Store / Appx package and its local data (${pkg.size}).`,
+        [{ name: pkg.name, path: pkg.packageName || pkg.familyName, size: pkg.size }],
+        'This runs Remove-AppxPackage for your user account. You can reinstall Store apps later from the Microsoft Store.',
+        'Uninstall app',
+        () => runCleanup(4, [pkg.id])
+      );
+    }
+
+    // Event bindings
+    $('scanAllBtn').onclick = () => startScan([1, 2, 3, 4], false);
+    $('stopScanBtn').onclick = stopScan;
+    $('restartHelperBtn').onclick = restartHelper;
+    $('restartAdminBtn').onclick = restartAsAdmin;
+    $('restartStandardBtn').onclick = restartAsStandard;
+    $('historyNavBtn').onclick = () => showView(currentView === 'history' ? 'dashboard' : 'history');
+    $('backToDashBtn').onclick = () => showView('dashboard');
+    $('toggleManualBtn').onclick = () => {
+      const f = $('manualForm');
+      f.classList.toggle('open');
+      if (f.classList.contains('open') && !$('manDate').value) {
+        $('manDate').value = new Date().toISOString().slice(0, 10);
+      }
+    };
+    $('manualForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const gb = parseFloat($('manGB').value);
+      const label = $('manLabel').value.trim();
+      const level = parseInt($('manLevel').value, 10);
+      const date = $('manDate').value;
+      if (!(gb > 0) || !label) return;
+      try {
+        historyData = await api('/api/history-add', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ gb, label, level, date })
+        });
+        $('manGB').value = '';
+        $('manLabel').value = '';
+        $('manualForm').classList.remove('open');
+        renderHistory();
+        showToast('Added entry to savings history.');
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+    $('clearHistoryBtn').onclick = () => {
+      if (!(historyData.entries || []).length) return showToast('History is already empty.');
+      openConfirmModal(
+        'Clear all savings history?',
+        'Removes all saved records from %LOCALAPPDATA%\\LocalStorageAssistant\\history.json.',
+        [],
+        'This only clears the history log — it does not touch any files on your PC.',
+        'Clear history',
+        async () => {
+          try {
+            historyData = await api('/api/history-clear', { method: 'POST' });
+            renderHistory();
+            showToast('History cleared.');
+          } catch (err) { showToast(err.message); }
+        }
+      );
+    };
+    $('progressDismiss').onclick = () => {
+      lastCleanSummary = null;
+      showCleanSummaryInTopBar(null);
+    };
+    for (let lv = 1; lv <= 4; lv++) {
+      $('scan-btn-' + lv).onclick = () => startScan([lv], false);
+      if (lv <= 3) $('clear-btn-' + lv).onclick = () => requestClearLevel(lv);
+    }
+    $('openAppsBtn').onclick = async () => {
+      try { await api('/api/open-apps-settings', { method: 'POST' }); showToast('Opening Windows Installed Apps…'); }
+      catch (e) { showToast('Could not open Settings: ' + e.message); }
+    };
+    $('shutdownBtn').onclick = () => {
+      openConfirmModal(
+        'Stop Local Storage Assistant?',
+        'This closes the local PowerShell helper running on your PC.',
+        [],
+        'You can restart anytime by double-clicking Start-LocalStorageAssistant.bat.',
+        'Stop helper',
+        async () => {
+          try { await api('/api/shutdown', { method: 'POST' }); } catch {}
+          token = null;
+          $('connDot').className = 'dot err';
+          $('connText').textContent = 'Helper stopped';
+          $('restartAdminBtn').style.display = 'none';
+          $('restartStandardBtn').style.display = 'none';
+          setControlsEnabled(false);
+          showToast('Helper stopped. You may close this tab.');
+        }
+      );
+    };
+
+    $('modalCancel').onclick = closeModal;
+    $('modalConfirm').onclick = () => {
+      const fn = pendingConfirmFn;
+      closeModal();
+      if (fn) fn();
+    };
+    $('modalBackdrop').addEventListener('click', e => {
+      if (e.target === $('modalBackdrop')) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && $('modalBackdrop').classList.contains('open')) closeModal();
+    });
+
+    document.addEventListener('change', e => {
+      const cb = e.target.closest('.item-check');
+      if (!cb) return;
+      if (cb.checked) selected.add(cb.dataset.id);
+      else selected.delete(cb.dataset.id);
+      updateSelectionUI();
+    });
+
+    document.addEventListener('click', async e => {
+      const lt = e.target.closest('[data-level-tab]');
+      if (lt) {
+        switchLevel(Number(lt.dataset.levelTab));
+        return;
+      }
+
+      const ra = e.target.closest('[data-restart-admin]');
+      if (ra) {
+        restartAsAdmin();
+        return;
+      }
+
+      const tm = e.target.closest('[data-tempmode]');
+      if (tm) {
+        tempMode = tm.dataset.tempmode;
+        document.querySelectorAll('[data-tempmode]').forEach(b => b.classList.toggle('active', b.dataset.tempmode === tempMode));
+        if (stateData.levels.L1?.state === 'completed' && !scanning && !cleaning) {
+          startScan([1], true);
+        }
+        return;
+      }
+
+      const sa = e.target.closest('[data-selectall]');
+      if (sa) {
+        const lv = Number(sa.dataset.selectall);
+        (stateData.levels['L' + lv]?.items || []).forEach(it => { if (it.canClean) selected.add(it.id); });
+        renderLevelCard(lv, false);
+        return;
+      }
+
+      const sn = e.target.closest('[data-selectnone]');
+      if (sn) {
+        const lv = Number(sn.dataset.selectnone);
+        (stateData.levels['L' + lv]?.items || []).forEach(it => selected.delete(it.id));
+        renderLevelCard(lv, false);
+        return;
+      }
+
+      const togProt = e.target.closest('[data-toggle-protected]');
+      if (togProt) {
+        const lv = Number(togProt.dataset.toggleProtected);
+        showProtected[lv] = !showProtected[lv];
+        renderLevelCard(lv, false);
+        return;
+      }
+
+      const tog = e.target.closest('[data-toggle-missing]');
+      if (tog) {
+        const lv = Number(tog.dataset.toggleMissing);
+        showMissing[lv] = !showMissing[lv];
+        renderLevelCard(lv, false);
+        return;
+      }
+
+      const dis = e.target.closest('[data-dismiss]');
+      if (dis) {
+        renderResultBanner(Number(dis.dataset.dismiss), null);
+        return;
+      }
+
+      const tab = e.target.closest('[data-audittab]');
+      if (tab) {
+        activeAuditTab = tab.dataset.audittab;
+        document.querySelectorAll('.audit-tab').forEach(b => b.classList.toggle('active', b.dataset.audittab === activeAuditTab));
+        renderAuditCard();
+        return;
+      }
+
+      const openBtn = e.target.closest('[data-open]');
+      if (openBtn) {
+        try {
+          await api('/api/open-path', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: openBtn.dataset.open })
+          });
+          showToast('Opened in File Explorer');
+        } catch (err) { showToast(err.message); }
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-copy]');
+      if (copyBtn) {
+        const cmd = copyBtn.dataset.copy;
+        try { await navigator.clipboard.writeText(cmd); showToast('Copied command to clipboard'); }
+        catch { showToast(cmd); }
+        return;
+      }
+
+      const uninst = e.target.closest('[data-uninstall-pkg]');
+      if (uninst) {
+        requestUninstallPackage(uninst.dataset.uninstallPkg);
+      }
+    });
+
+    connect();
+  </script>
+</body>
+</html>
