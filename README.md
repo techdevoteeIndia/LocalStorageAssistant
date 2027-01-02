@@ -4,7 +4,7 @@ A portable, zero-dependency **Windows 10/11** storage scanner and safe cleanup t
 
 No installation, no .NET SDK, no cloud uploads, and no background Windows services required.
 
-> Developed by **TechDevoteeIndia**
+> Developed by **TechDevoteeIndia** · **[⬇ Download Latest Release (ZIP)](https://github.com/techdevoteeIndia/LocalStorageAssistant/releases/latest)**
 
 ---
 
@@ -61,6 +61,12 @@ No installation, no .NET SDK, no cloud uploads, and no background Windows servic
 - **Status:** `v1.0.0 BETA` — always review selected items before clearing, especially in Levels 2–4.
 - **Requirements:** Windows 10 or Windows 11 with built-in Windows PowerShell 5.1.
 - **SSD Value Estimate:** Uses independent regional 2026–27 averages for 1 TB PCIe Gen4 NVMe M.2 SSDs (`~$75` on Amazon.com, `~₹8,200` on Amazon.in; not FX-converted). Actual prices vary by model, seller, sales, and taxes.
+
+---
+
+## Support
+
+If this tool saved you space and time, you can optionally support it with a ** tip** via the **♥ Sponsor** button at the top of this page.
 
 ---
 
